@@ -1,0 +1,273 @@
+{
+  "_meta": {
+    "title": "Drug knowledge base - official label text",
+    "version": "1.0",
+    "built": "2026-12-06",
+    "source_authority": "U.S. Food and Drug Administration (FDA) - Structured Product Labeling (SPL), retrieved from the openFDA drug label API (api.fda.gov/drug/label.json). Each SPL set_id opens the same leaflet on DailyMed (U.S. National Library of Medicine).",
+    "text_policy": "Every string inside 'sections' is copied VERBATIM from the official label. Nothing was reworded. Long sections were cut at a sentence boundary and end with ' [...]'; the full text is at source.dailymed_url. Fields under 'aliases' and 'label_type' are added by the knowledge-base author and are NOT label text.",
+    "label_types": {
+      "OTC": "Drug Facts label (over-the-counter). Has no separate adverse-reactions section; side effects to watch for are in 'stop_use' and 'warnings'.",
+      "RX": "Prescribing Information (for healthcare professionals). 'side_effects' is the label's Adverse Reactions section; 'warnings' is Warnings and Precautions."
+    },
+    "agent_rules": [
+      "Quote dose text exactly as stored; never calculate, convert or adjust a dose.",
+      "For prescription drugs the patient's own prescription overrides this text; if they differ, tell the user to follow the prescription and ask their doctor or pharmacist.",
+      "These are U.S. labels for one specific product each; the strength and directions on the user's own package may differ.",
+      "If a question is not answered by the stored text, say so and refer the user to a pharmacist or doctor."
+    ],
+    "disclaimer": "Informational use only. Not medical advice."
+  },
+  "drugs": [
+    {
+      "id": "acetaminophen",
+      "generic_name": "Acetaminophen",
+      "aliases": ["paracetamol", "باراسيتامول", "Panadol", "Tylenol"],
+      "label_type": "OTC",
+      "source": {
+        "document": "Drug Facts label",
+        "product": "Pain Reliever Extra Strength (acetaminophen 500 mg gelcaps)",
+        "labeler": "Valu Merchandisers Company",
+        "set_id": "0005aafa-08f8-4990-a54d-cc097195708f",
+        "label_effective_date": "2026-01-02",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0005aafa-08f8-4990-a54d-cc097195708f",
+        "openfda_url": "https://api.fda.gov/drug/label.json?search=set_id:0005aafa-08f8-4990-a54d-cc097195708f"
+      },
+      "sections": {
+        "active_ingredient": "Active ingredient (in each gelcap) Acetaminophen 500 mg",
+        "purpose": "Purpose Pain reliever/fever reducer",
+        "use": "Uses temporarily relieves minor aches and pains due to: headache the common cold backache minor pain of arthritis toothache muscular aches premenstrual and menstrual cramps temporarily reduces fever",
+        "dose": "Directions do not take more than directed adults and children 12 years and over take 2 gelcaps every 6 hours while symptoms last do not take more than 6 gelcaps in 24 hours, unless directed by a doctor do not take for more than 10 days unless directed by a doctor children under 12 years: ask a doctor",
+        "warnings": "Warnings Liver warning: This product contains acetaminophen. Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product Allergy alert: Acetaminophen may cause severe skin reactions. Symptoms may include: skin reddening blisters rash If a skin reaction occurs, stop use and seek medical help right away. Do not use if you are allergic to acetaminophen or any of the inactive ingredients in this product with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. Ask a doctor before use if you have liver disease. Ask a doctor or pharmacist before use if you are taking the blood thinning drug warfarin. Stop use and ask a doctor if new symptoms occur pain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days redness or swelling is present These could be signs of a serious condition. If pregnant or breast-feeding, ask a health professional before use. Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. Prompt medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms.",
+        "do_not_use": "Do not use if you are allergic to acetaminophen or any of the inactive ingredients in this product with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist.",
+        "ask_doctor": "Ask a doctor before use if you have liver disease.",
+        "ask_doctor_or_pharmacist": "Ask a doctor or pharmacist before use if you are taking the blood thinning drug warfarin.",
+        "stop_use": "Stop use and ask a doctor if new symptoms occur pain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days redness or swelling is present These could be signs of a serious condition.",
+        "pregnancy_or_breast_feeding": "If pregnant or breast-feeding, ask a health professional before use.",
+        "side_effects": null
+      },
+      "truncated_sections": []
+    },
+    {
+      "id": "ibuprofen",
+      "generic_name": "Ibuprofen",
+      "aliases": ["ايبوبروفين", "Brufen", "Advil"],
+      "label_type": "OTC",
+      "source": {
+        "document": "Drug Facts label",
+        "product": "Ibuprofen Dye Free (ibuprofen 200 mg tablets)",
+        "labeler": "CVS Pharmacy",
+        "set_id": "00653b7c-7099-487e-9a01-e89781c21323",
+        "label_effective_date": "2026-04-29",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00653b7c-7099-487e-9a01-e89781c21323",
+        "openfda_url": "https://api.fda.gov/drug/label.json?search=set_id:00653b7c-7099-487e-9a01-e89781c21323"
+      },
+      "sections": {
+        "active_ingredient": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+        "purpose": "Purpose Pain reliever/fever reducer",
+        "use": "Uses temporarily relieves minor aches and pains due to: headache toothache backache menstrual cramps the common cold muscular aches minor pain of arthritis temporarily reduces fever",
+        "dose": "Directions do not take more than directed the smallest effective dose should be used adults and children 12 years and over: take 1 tablet every 4 to 6 hours while symptoms persist if pain or fever does not respond to 1 tablet, 2 tablets may be used do not exceed 6 tablets in 24 hours, unless directed by a doctor children under 12 years: ask a doctor",
+        "warnings": "Warnings Allergy alert: Ibuprofen may cause a severe allergic reaction, especially in people allergic to aspirin. Symptoms may include: rash facial swelling asthma (wheezing) hives skin reddening shock blisters If an allergic reaction occurs, stop use and seek medical help right away. Stomach bleeding warning: This product contains an NSAID, which may cause severe stomach bleeding. The chance is higher if you: take more or for a longer time than directed take a blood thinning (anticoagulant) or steroid drug have had stomach ulcers or bleeding problems have 3 or more alcoholic drinks every day while using this product are age 60 or older take other drugs containing prescription or nonprescription NSAIDs [aspirin, ibuprofen, naproxen, or others] Heart attack and stroke warning: NSAIDs, except aspirin, increase the risk of heart attack, heart failure, and stroke. These can be fatal. The risk is higher if you use more than directed or for longer than directed.",
+        "do_not_use": "Do not use if you have ever had an allergic reaction to any other pain reliever/fever reducer right before or after heart surgery",
+        "ask_doctor": "Ask a doctor before use if stomach bleeding warning applies to you you have a history of stomach problems, such as heartburn you have high blood pressure, heart disease, liver cirrhosis, kidney disease, asthma, or had a stroke you are taking a diuretic you have problems or serious side effects from taking pain relievers or fever reducers",
+        "ask_doctor_or_pharmacist": "Ask a doctor or pharmacist before use if you are under a doctor's care for any serious condition taking aspirin for heart attack or stroke, because ibuprofen may decrease this benefit of aspirin taking any other drug",
+        "when_using": "When using this product take with food or milk if stomach upset occurs",
+        "stop_use": "Stop use and ask a doctor if you experience any of the following signs of stomach bleeding: feel faint have bloody or black stools vomit blood have stomach pain that does not get better you have symptoms of heart problems or stroke: chest pain slurred speech trouble breathing leg swelling weakness in one part or side of body pain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days redness or swelling is present in the painful area any new symptoms appear",
+        "pregnancy_or_breast_feeding": "If pregnant or breast-feeding, ask a health professional before use. It is especially important not to use ibuprofen at 20 weeks or later in pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery.",
+        "side_effects": null
+      },
+      "truncated_sections": []
+    },
+    {
+      "id": "cetirizine",
+      "generic_name": "Cetirizine hydrochloride",
+      "aliases": ["cetirizine", "سيتريزين", "Zyrtec"],
+      "label_type": "OTC",
+      "source": {
+        "document": "Drug Facts label",
+        "product": "Zyrtec (cetirizine HCl 10 mg chewable tablets)",
+        "labeler": "Kenvue Brands LLC",
+        "set_id": "dc613bd5-70fd-1d9b-e053-2995a90a41cd",
+        "label_effective_date": "2026-04-27",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dc613bd5-70fd-1d9b-e053-2995a90a41cd",
+        "openfda_url": "https://api.fda.gov/drug/label.json?search=set_id:dc613bd5-70fd-1d9b-e053-2995a90a41cd"
+      },
+      "sections": {
+        "active_ingredient": "Active ingredient (in each tablet) Cetirizine HCl 10 mg",
+        "purpose": "Purpose Antihistamine",
+        "use": "Uses temporarily relieves these symptoms due to hay fever or other upper respiratory allergies: runny nose sneezing itchy, watery eyes itching of the nose or throat",
+        "dose": "Directions may be taken with or without water chew or crush tablets completely before swallowing adults and children 6 years and over Chew and swallow 1 tablet (10 mg) once daily; do not take more than 1 tablet (10 mg) in 24 hours. A 5 mg product may be appropriate for less severe symptoms. adults 65 years and over ask a doctor children under 6 years of age ask a doctor consumers with liver or kidney disease ask a doctor",
+        "warnings": "Warnings Warnings Do not use if you have ever had an allergic reaction to this product or any of its ingredients or to an antihistamine containing hydroxyzine. Ask a doctor before use if you have liver or kidney disease. Your doctor should determine if you need a different dose. Ask a doctor or pharmacist before use if you are taking tranquilizers or sedatives. When using this product drowsiness may occur avoid alcoholic drinks alcohol, sedatives, and tranquilizers may increase drowsiness be careful when driving a motor vehicle or operating machinery in rare cases, you may experience itching after stopping cetirizine. Consult your healthcare provider if this happens. Stop use and ask a doctor if an allergic reaction to this product occurs. Seek medical help right away. If pregnant or breast-feeding: if breast-feeding: not recommended if pregnant: ask a health professional before use. Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. (1-800-222-1222)",
+        "side_effects": null
+      },
+      "truncated_sections": []
+    },
+    {
+      "id": "amoxicillin",
+      "generic_name": "Amoxicillin",
+      "aliases": ["اموكسيسيلين", "Amoxil"],
+      "label_type": "RX",
+      "source": {
+        "document": "Prescribing Information",
+        "product": "Amoxicillin tablets 500 mg / 875 mg",
+        "labeler": "A-S Medication Solutions (manufacturer contact on label: Aurobindo Pharma USA, Inc.)",
+        "set_id": "00fbd46e-05fd-4f8a-9f59-a7a4d01c8e54",
+        "label_effective_date": "2023-12-18",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00fbd46e-05fd-4f8a-9f59-a7a4d01c8e54",
+        "openfda_url": "https://api.fda.gov/drug/label.json?search=set_id:00fbd46e-05fd-4f8a-9f59-a7a4d01c8e54"
+      },
+      "sections": {
+        "strengths": "Tablets: 500 mg and 875 mg (3)",
+        "use": "1 INDICATIONS AND USAGE Adults and Pediatric Patients Upper Respiratory Tract Infections of the Ear, Nose, and Throat: Amoxicillin tablets are indicated in the treatment of infections due to susceptible (ONLY β-lactamase-negative) isolates of Streptococcus species. (α- and β-hemolytic isolates only), Streptococcus pneumoniae , Staphylococcus spp., or Haemophilus influenzae . Infections of the Genitourinary Tract: Amoxicillin tablets are indicated in the treatment of infections due to susceptible (ONLY β-lactamase–negative) isolates of Escherichia coli, Proteus mirabilis , or Enterococcus faecalis . Infections of the Skin and Skin Structure: Amoxicillin tablets are indicated in the treatment of infections due to susceptible (ONLY β-lactamase–negative) isolates of Streptococcus spp. (α- and β-hemolytic isolates only), Staphylococcus spp., or E. coli . [...]",
+        "dose": "2 DOSAGE AND ADMINISTRATION In Adults, 750 to 1750 mg/day in divided doses every 8 to 12 hours. In Pediatric Patients over 3 Months of Age, 20 to 45 mg/kg/day in divided doses every 8 to 12 hours. Refer to full prescribing information for specific dosing regimens. ( 2.2 , 2.3 ) The upper dose for neonates and infants aged 3 months or younger is 30 mg/kg/day divided every 12 hours. ( 2.3 ) Dosing for H. pylori Infection (in Adults): Triple therapy: 1 gram amoxicillin, 500 mg clarithromycin, and 30 mg lansoprazole, all given twice daily (every 12 hours) for 14 days. Dual therapy: 1 gram amoxicillin and 30 mg lansoprazole, each given three times daily (every 8 hours) for 14 days. ( 2.4 ) [...] 2.1 Important Administration Instructions To minimize the potential for gastrointestinal intolerance, amoxicillin tablets should be taken at the start of a meal. 2.2 Dosage for Adults and Pediatric Patients Aged 3 Months (12 weeks) and Older Treatment should be continued for a minimum of 48 to 72 hours beyond the time that the patient becomes asymptomatic, or evidence of bacterial eradication has been obtained. It is recommended that there be at least 10 days’ treatment for any infection caused by Streptococcus pyogenes to prevent the occurrence of acute rheumatic fever. [...]",
+        "dose_note": "Author note, not label text: dose adjustment for renal impairment is in section 2.5 of the full label (see dailymed_url); it was left out here because the extracted text of that line did not render the comparison sign reliably.",
+        "contraindications": "4 CONTRAINDICATIONS Amoxicillin tablets are contraindicated in patients who have experienced a serious hypersensitivity reaction (e.g., anaphylaxis or Stevens-Johnson syndrome) to amoxicillin tablets or to other β-lactam antibacterial drugs (e.g., penicillins and cephalosporins).",
+        "warnings": "5 WARNINGS AND PRECAUTIONS Anaphylactic reactions: Serious and occasionally fatal anaphylactic reactions have been reported in patients on penicillin therapy, including amoxicillin. Discontinue amoxicillin if a reaction occurs ( 5.1 ). Severe cutaneous adverse reactions (SCAR): Monitor closely. Discontinue if rash progresses. ( 5.2 ) Clostridioides difficile -associated diarrhea (CDAD) (ranging from mild diarrhea to fatal colitis): Evaluate if diarrhea occurs. ( 5.3 ) [...]",
+        "side_effects": "The most common adverse reactions (greater than 1%) observed in clinical trials of amoxicillin tablets or for oral suspension were diarrhea, rash, vomiting, and nausea. (6.1)"
+      },
+      "truncated_sections": ["use", "dose", "warnings"]
+    },
+    {
+      "id": "azithromycin",
+      "generic_name": "Azithromycin",
+      "aliases": ["ازيثروميسين", "Zithromax"],
+      "label_type": "RX",
+      "source": {
+        "document": "Prescribing Information",
+        "product": "Azithromycin tablets USP 250 mg / 500 mg",
+        "labeler": "Preferred Pharmaceuticals Inc. (manufacturer contact on label: Aurobindo Pharma USA, Inc.)",
+        "set_id": "003307c5-3f73-4a5d-a704-bfdea3c656e8",
+        "label_effective_date": "2026-03-16",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003307c5-3f73-4a5d-a704-bfdea3c656e8",
+        "openfda_url": "https://api.fda.gov/drug/label.json?search=set_id:003307c5-3f73-4a5d-a704-bfdea3c656e8"
+      },
+      "sections": {
+        "strengths": "Azithromycin tablets USP 250 mg and 500 mg",
+        "use": "1 INDICATIONS AND USAGE Azithromycin is a macrolide antibacterial drug indicated for the treatment of patients with mild to moderate infections caused by susceptible strains of the designated microorganisms in the specific conditions listed below. Recommended dosages and durations of therapy in adult and pediatric patient populations vary in these indications. [...]",
+        "dose": "2.1 Adult Patients Infection* Recommended Dose/Duration of Therapy Community-acquired pneumonia Pharyngitis/tonsillitis (second-line therapy) Skin/skin structure (uncomplicated) 500 mg as a single dose on Day 1, followed by 250 mg once daily on Days 2 through 5 Acute bacterial exacerbations of chronic obstructive pulmonary disease 500 mg once daily for 3 days OR 500 mg as a single dose on Day 1, followed by 250 mg once daily on Days 2 through 5 Acute bacterial sinusitis 500 mg once daily for 3 days Genital ulcer disease (chancroid) One single 1 gram dose Non-gonococcal urethritis and cervicitis One single 1 gram dose Gonococcal urethritis and cervicitis One single 2 gram dose * DUE TO THE INDICATED ORGANISMS Azithromycin tablets can be taken with or without food. 2.2 Pediatric Patients Infection* Recommended Dose/Duration of Therapy Acute otitis media 30 mg/kg as a single dose or 10 mg/kg once daily for 3 days or 10 mg/kg as a single dose on Day 1 followed by 5 mg/kg/day on Days 2 through 5. Acute bacterial sinusitis 10 mg/kg once daily for 3 days. [...]",
+        "contraindications": "4.1 Hypersensitivity Azithromycin tablets are contraindicated in patients with known hypersensitivity to azithromycin, erythromycin, any macrolide or ketolide drug. 4.2 Hepatic Dysfunction Azithromycin tablets are contraindicated in patients with a history of cholestatic jaundice/hepatic dysfunction associated with prior use of azithromycin.",
+        "warnings": "5 WARNINGS AND PRECAUTIONS • Serious (including fatal) allergic and skin reactions: Discontinue azithromycin if reaction occurs. • Hepatotoxicity: Severe, and sometimes fatal, hepatotoxicity has been reported. Discontinue azithromycin immediately if signs and symptoms of hepatitis occur. • Infantile Hypertrophic Pyloric Stenosis (IHPS): Following the use of azithromycin in neonates (treatment up to 42 days of life), IHPS has been reported. Direct parents and caregivers to contact their physician if vomiting or irritability with feeding occurs. • Prolongation of QT interval and cases of torsades de pointes have been reported. This risk which can be fatal should be considered in patients with certain cardiovascular disorders including known QT prolongation or history torsades de pointes, those with proarrhythmic conditions, and with other drugs that prolong the QT interval. ( 5.4 ) • Cardiovascular Death: Some observational studies have shown an approximately two-fold increased short-term potential risk of acute cardiovascular death in adults exposed to azithromycin relative to other antibacterial drugs, including amoxicillin. Consider balancing this potential risk with treatment benefits when prescribing azithromycin. [...]",
+        "side_effects": "Most common adverse reactions are diarrhea (5 to 14%), nausea (3 to 18%), abdominal pain (3 to 7%), or vomiting (2 to 7%)."
+      },
+      "truncated_sections": ["use", "dose", "warnings"]
+    },
+    {
+      "id": "metformin",
+      "generic_name": "Metformin hydrochloride",
+      "aliases": ["metformin", "ميتفورمين", "Glucophage", "Cidophage"],
+      "label_type": "RX",
+      "source": {
+        "document": "Prescribing Information",
+        "product": "Metformin hydrochloride tablets USP 500 mg / 850 mg / 1000 mg",
+        "labeler": "A-S Medication Solutions (manufacturer contact on label: Granules Pharmaceuticals Inc)",
+        "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+        "label_effective_date": "2024-08-21",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+        "openfda_url": "https://api.fda.gov/drug/label.json?search=set_id:011de1a5-1ac0-4831-9e8d-26ec79ba2205"
+      },
+      "sections": {
+        "boxed_warning": "WARNING: LACTIC ACIDOSIS Postmarketing cases of metformin-associated lactic acidosis have resulted in death, hypothermia, hypotension, and resistant bradyarrhythmias. Symptoms included malaise, myalgias, respiratory distress, somnolence, and abdominal pain. Risk factors for metformin-associated lactic acidosis include renal impairment, concomitant use of certain drugs (e.g. carbonic anhydrase inhibitors such as topiramate), age 65 years old or greater, having a radiological study with contrast, surgery and other procedures, hypoxic states (e.g., acute congestive heart failure), excessive alcohol intake, and hepatic impairment. If metformin-associated lactic acidosis is suspected, immediately discontinue metformin hydrochloride tablets and institute general supportive measures in a hospital setting. Prompt hemodialysis is recommended [ see Warnings and Precautions (5.1 ) ].",
+        "strengths": "Metformin Hydrochloride Tablets: 500 mg, 850 mg, and 1000 mg ( 3 )",
+        "use": "Metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.",
+        "dose": "2.1 Adult Dosage Metformin Hydrochloride Tablets The recommended starting dose of metformin hydrochloride tablets are 500 mg orally twice a day or 850 mg once a day, given with meals. Increase the dose in increments of 500 mg weekly or 850 mg every 2 weeks on the basis of glycemic control and tolerability, up to a maximum dose of 2550 mg per day, given in divided doses. Doses above 2000 mg may be better tolerated given 3 times a day with meals. 2.2 Pediatric Dosage for metformin hydrochloride tablets The recommended starting dose of metformin hydrochloride tablets for pediatric patients 10 years of age and older is 500 mg orally twice a day, given with meals. Increase dosage in increments of 500 mg weekly on the basis of glycemic control and tolerability, up to a maximum of 2000 mg per day, given in divided doses twice daily. 2.3 Recommendations for Use in Renal Impairment Assess renal function prior to initiation of metformin hydrochloride tablets and periodically thereafter. Metformin hydrochloride tablets are contraindicated in patients with an estimated glomerular filtration rate (eGFR) below 30 mL/minute/1.73 m 2 . Initiation of metformin hydrochloride tablets in patients with an eGFR between 30 to 45 mL/minute/1.73 m 2 is not recommended. In patients taking metformin hydrochloride tablets whose eGFR later falls below 45 mL/min/1.73 m 2 , assess the benefit risk of continuing therapy. Discontinue metformin hydrochloride tablets if the patient’s eGFR later falls below 30 mL/minute/1.73 m 2 [ see Warnings and Precautions (5.1) ] . 2.4 Discontinuation for Iodinated Contrast Imaging Procedures Discontinue metformin hydrochloride tablets at the time of, or prior to, an iodinated contrast imaging procedure in patients with an eGFR between 30 and 60 mL/min/1.73 m 2 ; in patients with a history of liver disease, alcoholism, or heart failure; or in patients who will be administered intra-arterial iodinated contrast. Re-evaluate eGFR 48 hours after the imaging procedure; restart metformin hydrochloride tablets if renal function is stable.",
+        "contraindications": "4 CONTRAINDICATIONS Metformin hydrochloride tablets are contraindicated in patients with: Severe renal impairment (eGFR below 30 mL/min/1.73 m 2 ) [ see Warnings and Precautions (5.1) ]. Hypersensitivity to metformin. Acute or chronic metabolic acidosis, including diabetic ketoacidosis, with or without coma.",
+        "warnings": "5 WARNINGS AND PRECAUTIONS Lactic Acidosis: See boxed warning. ( 5.1 ) Vitamin B 12 Deficiency: Metformin may lower vitamin B12 levels. Measure hematological parameters annually and vitamin B12 at 2 to 3 year intervals and manage any abnormalities. ( 5.2 ) Hypoglycemia with Concomitant Use with Insulin and Insulin Secretagogues: Increased risk of hypoglycemia when used in combination with insulin and/or an insulin secretagogue. Lower dose of insulin or insulin secretagogue may be required ( 5.3 ) [...]",
+        "side_effects": "For metformin hydrochloride tablets, the most common adverse reactions (>5.0%) are diarrhea, nausea/vomiting, flatulence, asthenia, indigestion, abdominal discomfort, and headache. ( 6.1 )"
+      },
+      "truncated_sections": ["warnings"]
+    },
+    {
+      "id": "amlodipine",
+      "generic_name": "Amlodipine besylate",
+      "aliases": ["amlodipine", "املوديبين", "Norvasc"],
+      "label_type": "RX",
+      "source": {
+        "document": "Prescribing Information",
+        "product": "Amlodipine besylate tablets 2.5 mg / 5 mg / 10 mg",
+        "labeler": "Lupin Pharmaceuticals, Inc.",
+        "set_id": "003dd1ec-16f8-4f96-b6a8-c4689d35892a",
+        "label_effective_date": "2026-04-20",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003dd1ec-16f8-4f96-b6a8-c4689d35892a",
+        "openfda_url": "https://api.fda.gov/drug/label.json?search=set_id:003dd1ec-16f8-4f96-b6a8-c4689d35892a"
+      },
+      "sections": {
+        "strengths": "Tablets: 2.5 mg, 5 mg, and 10 mg ( 3 )",
+        "use": "1 INDICATIONS AND USAGE Amlodipine besylate tablets are calcium channel blocker and may be used alone or in combination with other antihypertensive and antianginal agents for the treatment of: •Hypertension ( 1.1 ) о Amlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. •Coronary Artery Disease ( 1.2 ) о Chronic Stable Angina о Vasospastic Angina (Prinzmetal's or Variant Angina) о Angiographically Documented Coronary Artery Disease in patients without heart failure or an ejection fraction < 40%",
+        "dose": "2.1 Adults The usual initial antihypertensive oral dose of amlodipine besylate tablet is 5 mg once daily and the maximum dose is 10 mg once daily. Small, fragile, or elderly patients, or patients with hepatic insufficiency may be started on 2.5 mg once daily and this dose may be used when adding amlodipine besylate tablet to other antihypertensive therapy. Adjust dosage according to blood pressure goals. In general, wait 7 to 14 days between titration steps. Titrate more rapidly, however, if clinically warranted, provided the patient is assessed frequently. Angina The recommended dose for chronic stable or vasospastic angina is 5 to 10 mg, with the lower dose suggested in the elderly and in patients with hepatic insufficiency. Most patients will require 10 mg for adequate effect. Coronary artery disease The recommended dose range for patients with coronary artery disease is 5 to 10 mg once daily. In clinical studies, the majority of patients required 10 mg [see CLINICAL STUDIES (14.4) ] . 2.2 Children The effective antihypertensive oral dose in pediatric patients ages 6 to 17 years is 2.5 mg to 5 mg once daily. Doses in excess of 5 mg daily have not been studied in pediatric patients [see CLINICAL PHARMACOLOGY (12.4) , CLINICAL STUDIES (14.1) ] .",
+        "contraindications": "Amlodipine besylate tablets are contraindicated in patients with known sensitivity to amlodipine.",
+        "warnings": "5.1 Hypotension Symptomatic hypotension is possible, particularly in patients with severe aortic stenosis. Because of the gradual onset of action, acute hypotension is unlikely. 5.2 Increased Angina or Myocardial Infarction Worsening angina and acute myocardial infarction can develop after starting or increasing the dose of amlodipine, particularly in patients with severe obstructive coronary artery disease. 5.3 Patients with Hepatic Failure Because amlodipine besylate is extensively metabolized by the liver and the plasma elimination half-life (t 1/2 ) is 56 hours in patients with impaired hepatic function, titrate slowly when administering amlodipine besylate to patients with severe hepatic impairment.",
+        "side_effects": "Most common adverse reaction to amlodipine is edema which occurred in a dose related manner. Other adverse experiences not dose related but reported with an incidence >1.0% are fatigue, nausea, abdominal pain, and somnolence. ( 6 )"
+      },
+      "truncated_sections": []
+    },
+    {
+      "id": "losartan",
+      "generic_name": "Losartan potassium",
+      "aliases": ["losartan", "لوسارتان", "Cozaar"],
+      "label_type": "RX",
+      "source": {
+        "document": "Prescribing Information",
+        "product": "Losartan potassium tablets USP",
+        "labeler": "Cardinal Health 107, LLC (manufacturer contact on label: Zydus Pharmaceuticals (USA) Inc.)",
+        "set_id": "021cd76a-b093-4704-8410-5e7d01e20a54",
+        "label_effective_date": "2026-08-27",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=021cd76a-b093-4704-8410-5e7d01e20a54",
+        "openfda_url": "https://api.fda.gov/drug/label.json?search=set_id:021cd76a-b093-4704-8410-5e7d01e20a54"
+      },
+      "sections": {
+        "boxed_warning": "WARNING: FETAL TOXICITY When pregnancy is detected, discontinue losartan potassium as soon as possible. Drugs that act directly on the renin-angiotensin system can cause injury and death to the developing fetus [see Warnings and Precautions (5.1) ].",
+        "use": "1 INDICATIONS AND USAGE Losartan potassium tablets are an angiotensin II receptor blocker (ARB) indicated for: • Treatment of hypertension, to lower blood pressure in adults and children greater than 6 years old. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. (1.1) • Reduction of the risk of stroke in patients with hypertension and left ventricular hypertrophy. There is evidence that this benefit does not apply to Black patients. (1.2) • Treatment of diabetic nephropathy with an elevated serum creatinine and proteinuria in patients with type 2 diabetes and a history of hypertension. (1.3)",
+        "dose": "2 DOSAGE AND ADMINISTRATION Hypertension • Usual adult dose: 50 mg once daily. (2.1) • Usual pediatric starting dose: 0.7 mg per kg once daily (up to 50 mg). (2.1) Hypertensive Patients with Left Ventricular Hypertrophy • Usual starting dose: 50 mg once daily. (2.2) • Add hydrochlorothiazide 12.5 mg and/or increase losartan potassium to 100 mg followed by an increase to hydrochlorothiazide 25 mg if further blood pressure response is needed. (2.2 , 14.2) Nephropathy in Type 2 Diabetic Patients • Usual dose: 50 mg once daily. (2.3) • Increase dose to 100 mg once daily if further blood pressure response is needed. (2.3) 2.1 Hypertension Adult Hypertension The usual starting dose of losartan potassium tablets is 50 mg once daily. The dosage can be increased to a maximum dose of 100 mg once daily as needed to control blood pressure [see Clinical Studies (14.1) ]. A starting dose of 25 mg is recommended for patients with possible intravascular depletion (e.g., on diuretic therapy). Pediatric Hypertension The usual recommended starting dose is 0.7 mg per kg once daily (up to 50 mg total) administered as a tablet or a suspension [see Dosage and Administration (2.5) ]. Dosage should be adjusted according to blood pressure response. Doses above 1.4 mg per kg (or in excess of 100 mg) daily have not been studied in pediatric patients [see Clinical Pharmacology (12.3) , Clinical Studies (14.1) , and Warnings and Precautions (5.2) ]. Losartan potassium tablets are not recommended in pediatric patients less than 6 years of age or in pediatric patients with estimated glomerular filtration rate less than 30 mL/min/1.73 m 2 [see Use in Specific Populations (8.4) , Clinical Pharmacology (12.3) , and Clinical Studies (14) ]. [...]",
+        "contraindications": "4 CONTRAINDICATIONS Losartan potassium is contraindicated: • In patients who are hypersensitive to any component of this product. • For coadministration with aliskiren in patients with diabetes.",
+        "warnings": "5 WARNINGS AND PRECAUTIONS • Hypotension: Correct volume or salt depletion prior to administration of losartan potassium. (5.2) • Monitor renal function and potassium in susceptible patients. (5.3 , 5.4) 5.1 Fetal Toxicity Losartan potassium can cause fetal harm when administered to a pregnant woman. Use of drugs that act on the renin-angiotensin system during the second and third trimesters of pregnancy reduces fetal renal function and increases fetal and neonatal morbidity and death. [...] When pregnancy is detected, discontinue losartan potassium as soon as possible [see Use in Specific Populations (8.1) ]. [...]",
+        "side_effects": "Most common adverse reactions (incidence ≥2% and greater than placebo) are: dizziness, upper respiratory infection, nasal congestion, and back pain. (6.1)"
+      },
+      "truncated_sections": ["dose", "warnings"]
+    },
+    {
+      "id": "atorvastatin",
+      "generic_name": "Atorvastatin calcium",
+      "aliases": ["atorvastatin", "اتورفاستاتين", "Lipitor", "Ator"],
+      "label_type": "RX",
+      "source": {
+        "document": "Prescribing Information",
+        "product": "Atorvastatin calcium tablets USP",
+        "labeler": "Bryant Ranch Prepack (manufacturer contact on label: Novadoz Pharmaceuticals LLC)",
+        "set_id": "00afce9b-48c9-487a-a738-e359c005c707",
+        "label_effective_date": "2025-08-28",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00afce9b-48c9-487a-a738-e359c005c707",
+        "openfda_url": "https://api.fda.gov/drug/label.json?search=set_id:00afce9b-48c9-487a-a738-e359c005c707"
+      },
+      "sections": {
+        "use": "1 INDICATIONS AND USAGE Atorvastatin calcium tablets are indicated: To reduce the risk of: Myocardial infarction (MI), stroke, revascularization procedures, and angina in adults with multiple risk factors for coronary heart disease (CHD) but without clinically evident CHD MI and stroke in adults with type 2 diabetes mellitus with multiple risk factors for CHD but without clinically evident CHD Non-fatal MI, fatal and non-fatal stroke, revascularization procedures, hospitalization for congestive heart failure, and angina in adults with clinically evident CHD As an adjunct to diet to reduce low-density lipoprotein cholesterol (LDL-C) in: Adults with primary hyperlipidemia. Adults and pediatric patients aged 10 years and older with heterozygous familial hypercholesterolemia (HeFH). [...]",
+        "dose": "2.1 Important Dosage Information Take atorvastatin calcium tablets orally once daily at any time of the day, with or without food. Assess LDL-C when clinically appropriate, as early as 4 weeks after initiating atorvastatin calcium tablets, and adjust the dosage if necessary. 2.2 Recommended Dosage in Adult Patients The recommended starting dosage of atorvastatin calcium tablets are 10 mg to 20 mg once daily. The dosage range is 10 mg to 80 mg once daily. Patients who require reduction in LDL-C greater than 45% may be started at 40 mg once daily. 2.3 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HeFH The recommended starting dosage of atorvastatin calcium tablets are 10 mg once daily. The dosage range is 10 mg to 20 mg once daily. 2.4 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HoFH The recommended starting dosage of atorvastatin calcium tablets are 10 mg to 20 mg once daily. The dosage range is 10 mg to 80 mg once daily. 2.5 Dosage Modifications Due to Drug Interactions Concomitant use of atorvastatin calcium tablets with the following drugs requires dosage modification of atorvastatin calcium tablets [see Warnings and Precautions (5.1) and Drug Interactions (7.1) ]. [...]",
+        "contraindications": "4 CONTRAINDICATIONS Acute liver failure or decompensated cirrhosis [see Warnings and Precautions (5.3) ] Hypersensitivity to atorvastatin or any excipients in atorvastatin calcium. Hypersensitivity reactions, including anaphylaxis, angioneurotic edema, erythema multiforme, Stevens-Johnson syndrome, and toxic epidermal necrolysis, have been reported [see Adverse Reactions (6.2) ].",
+        "warnings": "5 WARNINGS AND PRECAUTIONS Myopathy and Rhabdomyolysis: Risk factors include age 65 years or greater, uncontrolled hypothyroidism, renal impairment, concomitant use with certain other drugs, and higher atorvastatin calcium dosage. Discontinue atorvastatin calcium if markedly elevated CK levels occur or myopathy is diagnosed or suspected. Temporarily discontinue atorvastatin calcium in patients experiencing an acute or serious condition at high risk of developing renal failure secondary to rhabdomyolysis. Inform patients of the risk of myopathy and rhabdomyolysis when starting or increasing atorvastatin calcium dosage. Instruct patients to promptly report unexplained muscle pain, tenderness, or weakness, particularly if accompanied by malaise or fever ( 2.5 , 5.1 , 7.1 , 8.5 , 8.6 ). Immune-Mediated Necrotizing Myopathy (IMNM): Rare reports of IMNM, an autoimmune myopathy, have been reported with statin use. Discontinue atorvastatin calcium if IMNM is suspected ( 5.2 ). Hepatic Dysfunction: Increases in serum transaminases have occurred, some persistent. Rare reports of fatal and non-fatal hepatic failure have occurred. Consider testing liver enzymes before initiating therapy and as clinically indicated thereafter. [...]",
+        "side_effects": "Most common adverse reactions (incidence ≥5%) are nasopharyngitis, arthralgia, diarrhea, pain in extremity, and urinary tract infection ( 6.1 )."
+      },
+      "truncated_sections": ["use", "dose", "warnings"]
+    },
+    {
+      "id": "omeprazole",
+      "generic_name": "Omeprazole",
+      "aliases": ["اوميبرازول", "Prilosec", "Losec"],
+      "label_type": "RX",
+      "source": {
+        "document": "Prescribing Information",
+        "product": "Omeprazole delayed-release capsules USP",
+        "labeler": "PD-Rx Pharmaceuticals, Inc.",
+        "set_id": "0344268f-d8e6-48d5-b1e1-f750ed1d8a52",
+        "label_effective_date": "2026-07-17",
+        "dailymed_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0344268f-d8e6-48d5-b1e1-f750ed1d8a52",
+        "openfda_url": "https://api.fda.gov/drug/label.json?search=set_id:0344268f-d8e6-48d5-b1e1-f750ed1d8a52"
+      },
+      "sections": {
+        "use": "1 INDICATIONS AND USAGE Omeprazole is a proton pump inhibitor (PPI) indicated for the: • Treatment of active duodenal ulcer in adults (1.1) • Eradication of Helicobacter pylori to reduce the risk of duodenal ulcer recurrence in adults (1.2) • Treatment of active benign gastric ulcer in adults (1.3) • Treatment of symptomatic gastroesophageal reflux disease (GERD) in patients 2 years of age and older (1.4) • Maintenance of healing of EE due to acid-mediated GERD in patients 2 years of age and older (1.6) • Pathologic hypersecretory conditions in adults (1.7)",
+        "dose": "2 DOSAGE AND ADMINISTRATION Indication Recommended Adult (2.1) and Pediatric Dosage (2.2) Treatment of Active Duodenal Ulcer 20 mg once daily for 4 weeks; some patients may require an additional 4 weeks (2.1) H. pylori Eradication to Reduce the Risk of Duodenal Ulcer Recurrence Triple Therapy: Omeprazole delayed-release capsules Amoxicillin Clarithromycin 20 mg 1000 mg 500 mg Each drug twice daily for 10 days (2.1) * Dual Therapy: Omeprazole delayed-release capsules Clarithromycin 40 mg once daily for 14 days** 500 mg three times daily for 14 days (2.1) Active Benign Gastric Ulcer 40 mg once daily for 4 to 8 weeks (2.1) Symptomatic GERD 20 mg once daily for up to 4 weeks (2.1) See full prescribing information for weight based dosing in pediatric patients 2 years of age and older (2.2) EE due to Acid-Mediated GERD 20 mg once daily for 4 to 8 weeks (2.1) *** Maintenance of Healing of EE due to Acid-Mediated GERD 20 mg once daily (2.1) **** See full prescribing information for weight based dosing in pediatric patients 2 years of age and older (2.2) Pathological Hypersecretory Conditions Starting dose is 60 mg once daily (varies with individual patient, see full prescribing information) as long as clinically indicated (2.1) * if ulcer present, continue omeprazole delayed-release capsules 20 mg once daily for an additional 18 days. ** if ulcer present, continue omeprazole delayed-release capsules 20 mg once daily for an additional 14 days. *** an additional 4 weeks of treatment may be given if no response; if recurrence additional 4 to 8 week courses may be considered. **** studied for 12 months. Reduce the dosage to 10 mg once daily for patients with hepatic impairment (Child-Pugh Class A, B, or C) and Asian patients ( 8.6 , 8.7 ) [...]",
+        "contraindications": "4 CONTRAINDICATIONS • Omeprazole delayed-release capsules are contraindicated in patients with known hypersensitivity reactions including anaphylaxis to the formulation or any substituted benzimidazole. Hypersensitivity reactions may include anaphylaxis, anaphylactic shock, angioedema, bronchospasm, acute tubulointerstitial nephritis, and urticaria [see Warnings and Precautions ( 5.2 ), Adverse Reactions (6) ]. • Proton pump inhibitors (PPIs), including omeprazole, are contraindicated in patients receiving rilpivirine-containing products [see Drug Interactions (7) ]. [...]",
+        "warnings": "5 WARNINGS AND PRECAUTIONS Gastric Malignancy: In adults, symptomatic response does not preclude the presence of gastric malignancy. Consider additional follow-up and diagnostic testing. (5.1) Acute Tubulointerstitial Nephritis: Discontinue treatment and evaluate patients. (5.2) Clostridium difficile-Associated Diarrhea : PPI therapy may be associated with increased risk. (5.3) Bone Fracture: Long-term and multiple daily dose PPI therapy may be associated with an increased risk for osteoporosis-related fractures of the hip, wrist or spine. (5.4) Severe Cutaneous Adverse Reactions: Discontinue at the first signs or symptoms of severe cutaneous adverse reactions or other signs of hypersensitivity and consider further evaluation. ( 5.5 ) Cutaneous and Systemic Lupus Erythematosus: Mostly cutaneous; new onset or exacerbation of existing disease; discontinue omeprazole and refer to specialist for evaluation (5.6) Interaction with Clopidogrel: Avoid concomitant use of omeprazole. ( 5.7 , 7 ) Cyanocobalamin (Vitamin B-12) Deficiency: Daily long-term use (e.g., longer than 3 years) may lead to malabsorption or a deficiency of cyanocobalamin. ( 5.8 ) Hypomagnesemia and Mineral Metabolism: Reported rarely with prolonged treatment with PPIs. (5.9) [...]",
+        "side_effects": "Adults: Most common adverse reactions in adults (incidence ≥2%) are • Headache, abdominal pain, nausea, diarrhea, vomiting, and flatulence (6)"
+      },
+      "truncated_sections": ["dose", "contraindications", "warnings"]
+    }
+  ]
+}
