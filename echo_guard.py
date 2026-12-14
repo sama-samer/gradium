@@ -45,46 +45,70 @@ NEW_WORDS_TO_INTERRUPT = 2
 # except stop words like "no"
 MIN_WORD_LEN = 3
 
-# How similar a heard word must be to a bot word to count as echo (0-1)
-FUZZY_MATCH = 0.75
+# Short replies that mean "I'm listening", not "stop talking" - never interrupt
+BACKCHANNEL = {
+    "okay", "ok", "yeah", "yes", "yep", "perfect", "thanks", "thank", "you",
+    "right", "sure", "mhm", "hmm", "uhm", "great", "good", "alright", "cool", "fine",
+}
+
+# How similar a heard word must be to a bot word to count as echo (0-1).
+# Long words (drug names!) get misheard more, so they get a looser match.
+FUZZY_MATCH_SHORT = 0.75  # 4 letters
+FUZZY_MATCH_LONG = 0.65   # 5+ letters ("Zertex" ~ "Zyrtec")
 
 # Echo still arrives a bit after the bot stops (speaker -> mic -> STT delay)
 ECHO_TAIL_SECONDS = 1.5
 # ----------------------------------------------------------------------------
 
 
-def _norm(token: str) -> str:
-    """'It’s,' -> 'its'  (lowercase, same apostrophes, no punctuation)."""
+def _norm(token: str) -> list[str]:
+    """
+    One written token -> the spoken words in it.
+      "It’s,"        -> ["its"]           (any apostrophe style)
+      "Side‑effect"  -> ["side", "effect"] (any hyphen/dash, incl. special ones)
+      "U.S."         -> ["u", "s"]
+    """
     token = token.lower().replace("’", "").replace("‘", "").replace("'", "")
-    return "".join(re.findall(r"[a-z0-9]+", token))
+    return re.findall(r"[a-z0-9]+", token)
 
 
 class BotSpeech:
     """Shared state, written by the bot side, read by EchoGuard."""
 
-    def __init__(self, max_words: int = 150):
+    def __init__(self, max_words: int = 200):
         self.speaking = False
+        self.thinking = False  # LLM / tool lookup running, nothing spoken yet
         self.stopped_at = 0.0
         self._recent = deque(maxlen=max_words)
 
     def add_text(self, text: str):
         """Call with everything the bot is about to say."""
         for token in text.split():
-            word = _norm(token)
-            if word:
-                self._recent.append(word)
+            self._recent.extend(_norm(token))
 
     def is_active(self) -> bool:
-        """Bot is talking, or only just stopped (echo may still be arriving)."""
-        return self.speaking or (time.monotonic() - self.stopped_at) < ECHO_TAIL_SECONDS
+        """
+        Bot is thinking, talking, or only just stopped (echo may still arrive).
+        While active, every new turn is checked before it can cancel the reply.
+        """
+        return (
+            self.speaking
+            or self.thinking
+            or (time.monotonic() - self.stopped_at) < ECHO_TAIL_SECONDS
+        )
+
+    def said_exactly(self, word: str) -> bool:
+        return word in set(self._recent)
 
     def said(self, word: str) -> bool:
         """Did the bot say this word (or something that sounds like it)?"""
         recent = set(self._recent)
         if word in recent:
             return True
-        if len(word) >= 4:  # fuzzy only for longer words
-            return bool(get_close_matches(word, recent, n=1, cutoff=FUZZY_MATCH))
+        if len(word) >= 5:
+            return bool(get_close_matches(word, recent, n=1, cutoff=FUZZY_MATCH_LONG))
+        if len(word) == 4:
+            return bool(get_close_matches(word, recent, n=1, cutoff=FUZZY_MATCH_SHORT))
         return False
 
 
@@ -167,24 +191,39 @@ class EchoGuard(FrameProcessor):
         new_count = 0
         first_new = None
         for i, token in enumerate(tokens):
-            word = _norm(token)
-            if not word or self.bot.said(word):
-                continue
-            if word in STOP_WORDS:
-                return i if first_new is None else first_new
-            if len(word) < MIN_WORD_LEN:
-                continue
-            new_count += 1
-            if first_new is None:
-                first_new = i
-            if new_count >= NEW_WORDS_TO_INTERRUPT:
-                return first_new
+            for word in _norm(token):
+                if self.bot.said(word):
+                    continue
+                if word in STOP_WORDS:
+                    return self._cut_point(tokens, i if first_new is None else first_new)
+                if word in BACKCHANNEL or len(word) < MIN_WORD_LEN:
+                    continue
+                new_count += 1
+                if first_new is None:
+                    first_new = i
+                if new_count >= NEW_WORDS_TO_INTERRUPT:
+                    return self._cut_point(tokens, first_new)
         return None
+
+    def _cut_point(self, tokens: list[str], first_new: int) -> int:
+        """
+        Move the cut back over words that only *sound* like the bot (fuzzy) or
+        are fillers like "okay", so "Okay, what about Zyrtec" stays whole.
+        We stop at the last word that EXACTLY matches what the bot said.
+        """
+        i = first_new
+        while i > 0:
+            words = _norm(tokens[i - 1])
+            if words and all(self.bot.said_exactly(w) for w in words):
+                break
+            i -= 1
+        return i
 
     async def _let_user_through(self, user_starts_at: int):
         if self.bot.is_active():
             self._log("✋ you interrupted the bot")
-            await self.broadcast_frame(InterruptionFrame)  # stops LLM, TTS, speaker
+            # stops the LLM/tool lookup, clears the TTS, stops the speaker
+            await self.broadcast_frame(InterruptionFrame)
 
         # cut the bot's echo off the front of what you said
         self._echo_prefix = user_starts_at

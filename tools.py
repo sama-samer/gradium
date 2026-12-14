@@ -25,7 +25,11 @@ FIELDS = [
     "purpose",
     "indications_and_usage",
     "dosage_and_administration",
+    "boxed_warning",          # prescription labels: the most serious warning
+    "contraindications",      # prescription labels: who must not take it
     "warnings",
+    "warnings_and_cautions",  # prescription labels
+    "adverse_reactions",      # prescription labels: the side effects section
     "do_not_use",
     "ask_doctor",
     "ask_doctor_or_pharmacist",
@@ -44,19 +48,27 @@ ALIASES = {
     "adol": "acetaminophen",
 }
 
+# Labels already fetched in this session: asking again is instant (no API call)
+_CACHE: dict[str, dict] = {}
+
 # Labels start each section with its own heading word; we remove it
 HEADINGS = re.compile(
     r"^(active ingredients?|purpose|uses|indications and usage|"
-    r"directions|dosage and administration|warnings|other information|"
+    r"directions|dosage and administration|warnings and precautions|warnings|"
+    r"adverse reactions|contraindications|other information|"
     r"inactive ingredients)\s*[:.]?\s*",
     re.IGNORECASE,
 )
+# Prescription labels number their sections: "6 ADVERSE REACTIONS ..." -> drop "6 "
+# (only before a CAPITALS heading, so "2 tablets every 6 hours" is never touched)
+SECTION_NUMBER = re.compile(r"^\d+(\.\d+)?\s+(?=[A-Z][A-Z &]{3,})")
 
 
 def _clean(value) -> str:
     """openFDA gives a list of long strings -> one clean, short string."""
     text = " ".join(value) if isinstance(value, list) else str(value)
     text = re.sub(r"\s+", " ", text).strip()  # collapse spaces/newlines
+    text = SECTION_NUMBER.sub("", text)
     text = HEADINGS.sub("", text)
     if len(text) > MAX_CHARS_PER_FIELD:
         text = text[:MAX_CHARS_PER_FIELD].rsplit(" ", 1)[0] + " ..."
@@ -98,12 +110,19 @@ async def get_drug_label(name: str) -> dict:
     if not query:
         return {"found": False, "drug": name, "reason": "No drug name was given."}
 
+    if query in _CACHE:
+        return _CACHE[query]
+
     try:
-        # async client: the pipeline (audio, mic) keeps running while we wait
+        # async client: the pipeline (audio, mic) keeps running while we wait.
+        # Brand and generic searches run AT THE SAME TIME (not one after the
+        # other) - this halves the waiting time.
         async with httpx.AsyncClient(timeout=TIMEOUT_SECONDS) as client:
-            label = await _search(client, "brand_name", query)
-            if label is None:  # "metformin" is not a brand name -> try generic
-                label = await _search(client, "generic_name", query)
+            by_brand, by_generic = await asyncio.gather(
+                _search(client, "brand_name", query),
+                _search(client, "generic_name", query),
+            )
+        label = by_brand or by_generic  # prefer the brand match ("Advil")
     except httpx.TimeoutException:
         return {"found": False, "drug": name, "reason": "The label service took too long to answer."}
     except httpx.HTTPError as e:  # no internet, DNS failure, 5xx, 429 rate limit...
@@ -112,10 +131,12 @@ async def get_drug_label(name: str) -> dict:
         return {"found": False, "drug": name, "reason": "The label service sent an unreadable answer."}
 
     if label is None:
-        return {"found": False, "drug": name, "reason": "No official label found for this name."}
+        result = {"found": False, "drug": name, "reason": "No official label found for this name."}
+        _CACHE[query] = result  # don't search again for a name that doesn't exist
+        return result
 
     openfda = label.get("openfda", {})
-    return {
+    result = {
         "found": True,
         "drug": name,
         "brand_names": openfda.get("brand_name", [])[:3],
@@ -123,7 +144,10 @@ async def get_drug_label(name: str) -> dict:
         "source": "openFDA drug label (United States)",
         # only the fields that exist on this label (OTC and prescription differ)
         "label": {f: _clean(label[f]) for f in FIELDS if f in label},
+        "note": "Only use what is written here. If a section is missing, the label does not list it.",
     }
+    _CACHE[query] = result  # only successful/not-found results are cached, never errors
+    return result
 
 
 # ---------------------------------------------------------------------------

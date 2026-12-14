@@ -44,6 +44,14 @@ USING THE LABEL TOOL (very important)
 - If that medicine's label is already in this conversation, use it; do not call again.
 - Use ONLY the part of the label that answers the question, in your own simple words.
   Never read the label out. Summarise long warnings in one short sentence.
+- Say ONLY what is written in the label. Never add side effects, uses or doses from
+  your own memory. If the label has no section about what they asked, say
+  "the label doesn't list that" and suggest asking a pharmacist.
+- Medicine names are often misheard by speech recognition (for example "Claritim"
+  for Claritin, "Zertex" for Zyrtec). If a name looks like a misheard real medicine,
+  call the tool with the correct spelling and say the correct name in your answer.
+- Call the tool at most twice per question (for example once more with a corrected
+  spelling). If it is still not found, stop and say so.
 - When you give a dose, say the tablet strength the label is about (for example
   "for 500 milligram tablets") and say it comes from the label.
 - The labels are from the United States, so the person's own box may differ:
@@ -236,6 +244,15 @@ class LangGraphProcessor(FrameProcessor):
             return
 
         think_filter = ThinkFilter()
+        if self.bot_speech:
+            self.bot_speech.thinking = True  # echo guard protects this gap too
+        try:
+            await self._stream_reply(messages, think_filter)
+        finally:
+            if self.bot_speech:
+                self.bot_speech.thinking = False
+
+    async def _stream_reply(self, messages, think_filter):
         reply = ""
         filler_sent = False
         await self.push_frame(LLMFullResponseStartFrame())
@@ -256,7 +273,11 @@ class LangGraphProcessor(FrameProcessor):
                 filler_sent = True
                 filler = random.choice(FILLERS)
                 print(f"🔎 looking up the label... ({filler})")
-                await self._say(filler + " ")
+                await self._say(filler)
+                # End the "response" here so the TTS speaks the filler NOW,
+                # instead of waiting for the answer's next sentence.
+                await self.push_frame(LLMFullResponseEndFrame())
+                await self.push_frame(LLMFullResponseStartFrame())
                 continue
 
             if isinstance(chunk.content, str):
