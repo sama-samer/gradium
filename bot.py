@@ -50,6 +50,10 @@ USING THE LABEL TOOL (very important)
 - Medicine names are often misheard by speech recognition (for example "Claritim"
   for Claritin, "Zertex" for Zyrtec). If a name looks like a misheard real medicine,
   call the tool with the correct spelling and say the correct name in your answer.
+- Speech recognition also confuses short words: "those" or "does" may mean "dose".
+  If the question doesn't make sense, read it with that in mind or ask.
+- Every medicine has its own label. Never reuse sentences from an earlier answer
+  about a different medicine; answer only from THIS medicine's label.
 - Call the tool at most twice per question (for example once more with a corrected
   spelling). If it is still not found, stop and say so.
 - When you give a dose, say the tablet strength the label is about (for example
@@ -104,15 +108,18 @@ User: What about Zyrtex?
 Niva: Just to be sure, do you mean Zyrtec, the allergy medicine?
 """
 
-# Free Groq model. Model names change - check console.groq.com/docs/models
-# and paste another ID here if this one is retired.
-GROQ_MODEL = "openai/gpt-oss-20b"
+# Free Groq model. Model names change - check console.groq.com/docs/models.
+# To try another model, put GROQ_MODEL=... in .env (no code change needed).
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b"
 
 
 # ---------------------------------------------------------------------------
 # 1. The brain: a LangGraph graph
 # ---------------------------------------------------------------------------
-def build_graph(groq_key: str, model: str = GROQ_MODEL):
+def build_graph(groq_key: str, model: str | None = None):
+    # read .env at call time (main.py loads .env before building the graph)
+    model = model or os.getenv("GROQ_MODEL", "").strip() or DEFAULT_GROQ_MODEL
+    print(f"🧠 LLM: {model}")
     extra = {}
     if "gpt-oss" in model:
         # Think less = answer faster (only reasoning models accept this)
@@ -274,6 +281,8 @@ class LangGraphProcessor(FrameProcessor):
                 filler = random.choice(FILLERS)
                 print(f"🔎 looking up the label... ({filler})")
                 await self._say(filler)
+                if self.bot_speech:
+                    self.bot_speech.flush()
                 # End the "response" here so the TTS speaks the filler NOW,
                 # instead of waiting for the answer's next sentence.
                 await self.push_frame(LLMFullResponseEndFrame())
@@ -286,6 +295,8 @@ class LangGraphProcessor(FrameProcessor):
                     reply += text
                     await self._say(text)
         await self.push_frame(LLMFullResponseEndFrame())
+        if self.bot_speech:
+            self.bot_speech.flush()  # store the reply's last word too
         if reply.strip():
             print(f"🤖 BOT: {reply.strip()}")
 
